@@ -1,12 +1,17 @@
-// PANTALLA 2: Resumen.
-// Requisitos que cubre:
-//  - Es la segunda pantalla a la que se navega desde el formulario.
-//  - Recibe los datos por el constructor.
-//  - Devuelve un valor (un texto con un código) a la primera pantalla
-//    al cerrarse, usando Navigator.pop(context, valor).
+// =============================================================================
+// Pràctica RA2_1_Ac1 - Formularis i navegació en Flutter
+// Autor: Joel Roca AKA fr3g0nas
+// =============================================================================
+//
+// PANTALLA 2: Resum.
+// Requisits que compleix:
+//  - És la segona pantalla, a la qual es navega des del formulari.
+//  - Rep les dades pel constructor.
+//  - Retorna un valor (un text amb un codi) a la primera pantalla
+//    quan es tanca, amb Navigator.pop(context, valor).
 import 'package:flutter/material.dart';
 
-/// StatelessWidget: solo muestra los datos recibidos, no cambia nada.
+/// StatelessWidget: només mostra les dades rebudes, no canvia res.
 class PantallaResumen extends StatelessWidget {
   const PantallaResumen({
     super.key,
@@ -15,12 +20,12 @@ class PantallaResumen extends StatelessWidget {
     required this.ciudad,
   });
 
-  // Datos que llegan desde la primera pantalla. 'final' porque no cambian.
+  // Dades que arriben des de la primera pantalla. 'final' perquè no canvien.
   final String nombre;
   final String email;
   final String ciudad;
 
-  /// Cierra esta pantalla y devuelve [valor] a quien hizo Navigator.push.
+  /// Tanca aquesta pantalla i retorna [valor] a qui va fer Navigator.push.
   void _volver(BuildContext context, String valor) {
     Navigator.pop(context, valor);
   }
@@ -37,7 +42,7 @@ class PantallaResumen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            // Mostramos los datos recibidos en una tarjeta.
+            // Mostrem les dades rebudes dins d'una targeta.
             Card(
               child: Column(
                 children: [
@@ -61,17 +66,19 @@ class PantallaResumen extends StatelessWidget {
             ),
             const SizedBox(height: 24),
 
-            // Botón CONFIRMAR: devuelve un texto con un código "OK-...".
+            // Botó CONFIRMAR: retorna un text amb un codi "OK-...".
             FilledButton.icon(
               key: const Key('botonConfirmar'),
               onPressed: () => _volver(
-                  context, 'OK-${ciudad.toUpperCase()}: $nombre confirmado'),
+                context,
+                'OK-${ciudad.toUpperCase()}: $nombre confirmado',
+              ),
               icon: const Icon(Icons.check),
               label: const Text('Confirmar'),
             ),
             const SizedBox(height: 12),
 
-            // Botón CANCELAR: devuelve un código distinto.
+            // Botó CANCEL·LAR: retorna un codi diferent.
             OutlinedButton.icon(
               key: const Key('botonCancelar'),
               onPressed: () => _volver(context, 'CANCELADO'),

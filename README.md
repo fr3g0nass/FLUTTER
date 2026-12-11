@@ -1,17 +1,28 @@
-# ra2_1_ac1
+# RA2_1_Ac1 - Formularis i navegació en Flutter
 
-A new Flutter project.
+**Autor:** Joel Roca AKA fr3g0nas
 
-## Getting Started
+Pràctica de Programació de Dispositius Mòbils (curs 2026-2027).
 
-This project is a starting point for a Flutter application.
+## Què fa
 
-A few resources to get you started if this is your first Flutter project:
+- **Pantalla 1 (`lib/screens/pantalla_formulario.dart`):** formulari amb Nom,
+  Correu electrònic, un `Checkbox` de termes i condicions i un `DropdownButton`
+  per triar la ciutat. En prémer *Enviar* valida les dades i navega a la
+  pantalla 2.
+- **Pantalla 2 (`lib/screens/pantalla_resumen.dart`):** mostra les dades
+  rebudes i retorna un valor a la pantalla 1 amb `Navigator.pop`
+  (*Confirmar* → `OK-CIUTAT: nom confirmado`, *Cancelar* → `CANCELADO`).
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Executar
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+```bash
+flutter pub get
+flutter run
+```
+
+## Proves
+
+```bash
+flutter test
+```
