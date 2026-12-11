@@ -68,7 +68,7 @@ class _PantallaFormularioState extends State<PantallaFormulario> {
   /// Valida el nom: no pot estar buit.
   String? _validarNombre(String? valor) {
     if (valor == null || valor.trim().isEmpty) {
-      return 'Introduce tu nombre';
+      return 'Introdueix el teu nom';
     }
     return null; // null = el camp és correcte
   }
@@ -76,11 +76,11 @@ class _PantallaFormularioState extends State<PantallaFormulario> {
   /// Valida el correu amb una expressió regular senzilla: text@text.text
   String? _validarEmail(String? valor) {
     if (valor == null || valor.trim().isEmpty) {
-      return 'Introduce tu correo electrónico';
+      return 'Introdueix el teu correu electronic';
     }
     final regex = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$');
     if (!regex.hasMatch(valor.trim())) {
-      return 'El correo no es válido';
+      return 'El correu no es valid';
     }
     return null;
   }
@@ -95,8 +95,8 @@ class _PantallaFormularioState extends State<PantallaFormulario> {
     setState(() {
       _errorTerminos = _aceptaTerminos
           ? null
-          : 'Debes aceptar los términos y condiciones';
-      _errorCiudad = _ciudadSeleccionada == null ? 'Elige una ciudad' : null;
+          : 'Has d\'acceptar els termes i condicions';
+      _errorCiudad = _ciudadSeleccionada == null ? 'Tria una ciutat' : null;
     });
 
     // Si alguna cosa falla, no naveguem.
@@ -123,7 +123,7 @@ class _PantallaFormularioState extends State<PantallaFormulario> {
     // 4) Guardem el valor retornat. Si l'usuari torna amb la fletxa
     //    enrere del sistema, pop() no envia res i arriba null.
     setState(() {
-      _resultado = valorDevuelto ?? 'Sin respuesta (has vuelto atrás)';
+      _resultado = valorDevuelto ?? 'Sense resposta (has tornat enrere)';
     });
   }
 
@@ -132,7 +132,7 @@ class _PantallaFormularioState extends State<PantallaFormulario> {
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-        title: const Text('Formulario de registro'),
+        title: const Text('Formulari de registre'),
       ),
       // SingleChildScrollView evita que el contingut es desbordi quan apareix
       // el teclat i la pantalla queda petita.
@@ -148,7 +148,7 @@ class _PantallaFormularioState extends State<PantallaFormulario> {
                 key: const Key('campoNombre'),
                 controller: _nombreController,
                 decoration: const InputDecoration(
-                  labelText: 'Nombre',
+                  labelText: 'Nom',
                   prefixIcon: Icon(Icons.person),
                   border: OutlineInputBorder(),
                 ),
@@ -162,7 +162,7 @@ class _PantallaFormularioState extends State<PantallaFormulario> {
                 key: const Key('campoEmail'),
                 controller: _emailController,
                 decoration: const InputDecoration(
-                  labelText: 'Correo electrónico',
+                  labelText: 'Correu electronic',
                   prefixIcon: Icon(Icons.email),
                   border: OutlineInputBorder(),
                 ),
@@ -176,7 +176,7 @@ class _PantallaFormularioState extends State<PantallaFormulario> {
               // i permet mostrar el text d'error a sota.
               InputDecorator(
                 decoration: InputDecoration(
-                  labelText: 'Ciudad',
+                  labelText: 'Ciutat',
                   prefixIcon: const Icon(Icons.location_city),
                   border: const OutlineInputBorder(),
                   errorText: _errorCiudad,
@@ -185,7 +185,7 @@ class _PantallaFormularioState extends State<PantallaFormulario> {
                   child: DropdownButton<String>(
                     key: const Key('dropdownCiudad'),
                     value: _ciudadSeleccionada, // opció que es mostra
-                    hint: const Text('Selecciona una ciudad'),
+                    hint: const Text('Selecciona una ciutat'),
                     isExpanded: true,
                     isDense: true,
                     // Convertim cada String de la llista en un element
@@ -226,7 +226,7 @@ class _PantallaFormularioState extends State<PantallaFormulario> {
                     },
                   ),
                   const Expanded(
-                    child: Text('Acepto los términos y condiciones'),
+                    child: Text('Accepto els termes i condicions'),
                   ),
                 ],
               ),
@@ -258,7 +258,7 @@ class _PantallaFormularioState extends State<PantallaFormulario> {
                 Card(
                   child: ListTile(
                     leading: const Icon(Icons.reply),
-                    title: const Text('Respuesta de la segunda pantalla'),
+                    title: const Text('Resposta de la segona pantalla'),
                     subtitle: Text(
                       _resultado!,
                       key: const Key('textoResultado'),

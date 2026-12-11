@@ -35,7 +35,7 @@ class PantallaResumen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-        title: const Text('Resumen de datos'),
+        title: const Text('Resum de dades'),
       ),
       body: Padding(
         padding: const EdgeInsets.all(16),
@@ -48,17 +48,17 @@ class PantallaResumen extends StatelessWidget {
                 children: [
                   ListTile(
                     leading: const Icon(Icons.person),
-                    title: const Text('Nombre'),
+                    title: const Text('Nom'),
                     subtitle: Text(nombre),
                   ),
                   ListTile(
                     leading: const Icon(Icons.email),
-                    title: const Text('Correo electrónico'),
+                    title: const Text('Correu electronic'),
                     subtitle: Text(email),
                   ),
                   ListTile(
                     leading: const Icon(Icons.location_city),
-                    title: const Text('Ciudad'),
+                    title: const Text('Ciutat'),
                     subtitle: Text(ciudad),
                   ),
                 ],
@@ -71,7 +71,7 @@ class PantallaResumen extends StatelessWidget {
               key: const Key('botonConfirmar'),
               onPressed: () => _volver(
                 context,
-                'OK-${ciudad.toUpperCase()}: $nombre confirmado',
+                'OK-${ciudad.toUpperCase()}: $nombre confirmat',
               ),
               icon: const Icon(Icons.check),
               label: const Text('Confirmar'),
@@ -81,9 +81,9 @@ class PantallaResumen extends StatelessWidget {
             // Botó CANCEL·LAR: retorna un codi diferent.
             OutlinedButton.icon(
               key: const Key('botonCancelar'),
-              onPressed: () => _volver(context, 'CANCELADO'),
+              onPressed: () => _volver(context, 'CANCEL·LAT'),
               icon: const Icon(Icons.close),
-              label: const Text('Cancelar'),
+              label: const Text('Cancel·lar'),
             ),
           ],
         ),

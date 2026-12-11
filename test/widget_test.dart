@@ -36,8 +36,8 @@ void main() {
   ) async {
     await tester.pumpWidget(const MyApp());
 
-    expect(find.text('Nombre'), findsOneWidget);
-    expect(find.text('Correo electrónico'), findsOneWidget);
+    expect(find.text('Nom'), findsOneWidget);
+    expect(find.text('Correu electronic'), findsOneWidget);
     expect(find.byType(Checkbox), findsOneWidget);
     expect(find.byType(DropdownButton<String>), findsOneWidget);
   });
@@ -50,15 +50,15 @@ void main() {
     await tester.tap(find.byKey(const Key('botonEnviar')));
     await tester.pump();
 
-    expect(find.text('Introduce tu nombre'), findsOneWidget);
-    expect(find.text('Introduce tu correo electrónico'), findsOneWidget);
-    expect(find.text('Elige una ciudad'), findsOneWidget);
+    expect(find.text('Introdueix el teu nom'), findsOneWidget);
+    expect(find.text('Introdueix el teu correu electronic'), findsOneWidget);
+    expect(find.text('Tria una ciutat'), findsOneWidget);
     expect(
-      find.text('Debes aceptar los términos y condiciones'),
+      find.text('Has d\'acceptar els termes i condicions'),
       findsOneWidget,
     );
     // Continuem a la primera pantalla.
-    expect(find.text('Resumen de datos'), findsNothing);
+    expect(find.text('Resum de dades'), findsNothing);
   });
 
   testWidgets('Un correu mal escrit dona error', (tester) async {
@@ -68,7 +68,7 @@ void main() {
     await tester.tap(find.byKey(const Key('botonEnviar')));
     await tester.pump();
 
-    expect(find.text('El correo no es válido'), findsOneWidget);
+    expect(find.text('El correu no es valid'), findsOneWidget);
   });
 
   testWidgets('Navega a la segona pantalla amb les dades i retorna un valor', (
@@ -81,7 +81,7 @@ void main() {
     await tester.tap(find.byKey(const Key('botonEnviar')));
     await tester.pumpAndSettle();
 
-    expect(find.text('Resumen de datos'), findsOneWidget);
+    expect(find.text('Resum de dades'), findsOneWidget);
     expect(find.text('Anna'), findsOneWidget);
     expect(find.text('anna@example.com'), findsOneWidget);
     expect(find.text('Girona'), findsOneWidget);
@@ -90,11 +90,11 @@ void main() {
     await tester.tap(find.byKey(const Key('botonConfirmar')));
     await tester.pumpAndSettle();
 
-    expect(find.text('Formulario de registro'), findsOneWidget);
-    expect(find.text('OK-GIRONA: Anna confirmado'), findsOneWidget);
+    expect(find.text('Formulari de registre'), findsOneWidget);
+    expect(find.text('OK-GIRONA: Anna confirmat'), findsOneWidget);
   });
 
-  testWidgets('El botó Cancelar retorna CANCELADO', (tester) async {
+  testWidgets('El botó Cancel·lar retorna CANCEL·LAT', (tester) async {
     await tester.pumpWidget(const MyApp());
     await rellenarFormulario(tester);
 
@@ -103,6 +103,6 @@ void main() {
     await tester.tap(find.byKey(const Key('botonCancelar')));
     await tester.pumpAndSettle();
 
-    expect(find.text('CANCELADO'), findsOneWidget);
+    expect(find.text('CANCEL·LAT'), findsOneWidget);
   });
 }

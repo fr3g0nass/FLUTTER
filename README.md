@@ -12,7 +12,7 @@ Pràctica de Programació de Dispositius Mòbils (curs 2026-2027).
   pantalla 2.
 - **Pantalla 2 (`lib/screens/pantalla_resumen.dart`):** mostra les dades
   rebudes i retorna un valor a la pantalla 1 amb `Navigator.pop`
-  (*Confirmar* → `OK-CIUTAT: nom confirmado`, *Cancelar* → `CANCELADO`).
+  (*Confirmar* → `OK-CIUTAT: nom confirmat`, *Cancel·lar* → `CANCEL·LAT`).
 
 ## Executar
 
