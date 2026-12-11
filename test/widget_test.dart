@@ -12,21 +12,21 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ra2_1_ac1/main.dart';
 
 /// Omple tot el formulari amb dades vàlides (funció d'ajuda).
-Future<void> rellenarFormulario(WidgetTester tester) async {
-  await tester.enterText(find.byKey(const Key('campoNombre')), 'Anna');
+Future<void> omplirFormulari(WidgetTester tester) async {
+  await tester.enterText(find.byKey(const Key('campNom')), 'Anna');
   await tester.enterText(
-    find.byKey(const Key('campoEmail')),
+    find.byKey(const Key('campCorreu')),
     'anna@example.com',
   );
 
   // Obrim el desplegable i triem "Girona".
-  await tester.tap(find.byKey(const Key('dropdownCiudad')));
+  await tester.tap(find.byKey(const Key('desplegableCiutat')));
   await tester.pumpAndSettle(); // espera que acabi l'animació
   await tester.tap(find.text('Girona').last);
   await tester.pumpAndSettle();
 
   // Marquem el checkbox.
-  await tester.tap(find.byKey(const Key('checkboxTerminos')));
+  await tester.tap(find.byKey(const Key('checkboxTermes')));
   await tester.pump();
 }
 
@@ -34,7 +34,7 @@ void main() {
   testWidgets('La primera pantalla mostra tots els camps del formulari', (
     tester,
   ) async {
-    await tester.pumpWidget(const MyApp());
+    await tester.pumpWidget(const AppPrincipal());
 
     expect(find.text('Nom'), findsOneWidget);
     expect(find.text('Correu electronic'), findsOneWidget);
@@ -45,9 +45,9 @@ void main() {
   testWidgets('Amb el formulari buit es mostren errors i no es navega', (
     tester,
   ) async {
-    await tester.pumpWidget(const MyApp());
+    await tester.pumpWidget(const AppPrincipal());
 
-    await tester.tap(find.byKey(const Key('botonEnviar')));
+    await tester.tap(find.byKey(const Key('botoEnviar')));
     await tester.pump();
 
     expect(find.text('Introdueix el teu nom'), findsOneWidget);
@@ -62,10 +62,10 @@ void main() {
   });
 
   testWidgets('Un correu mal escrit dona error', (tester) async {
-    await tester.pumpWidget(const MyApp());
+    await tester.pumpWidget(const AppPrincipal());
 
-    await tester.enterText(find.byKey(const Key('campoEmail')), 'noesuncorreo');
-    await tester.tap(find.byKey(const Key('botonEnviar')));
+    await tester.enterText(find.byKey(const Key('campCorreu')), 'noesuncorreo');
+    await tester.tap(find.byKey(const Key('botoEnviar')));
     await tester.pump();
 
     expect(find.text('El correu no es valid'), findsOneWidget);
@@ -74,11 +74,11 @@ void main() {
   testWidgets('Navega a la segona pantalla amb les dades i retorna un valor', (
     tester,
   ) async {
-    await tester.pumpWidget(const MyApp());
-    await rellenarFormulario(tester);
+    await tester.pumpWidget(const AppPrincipal());
+    await omplirFormulari(tester);
 
     // Enviem -> s'ha d'obrir la segona pantalla amb les dades.
-    await tester.tap(find.byKey(const Key('botonEnviar')));
+    await tester.tap(find.byKey(const Key('botoEnviar')));
     await tester.pumpAndSettle();
 
     expect(find.text('Resum de dades'), findsOneWidget);
@@ -87,7 +87,7 @@ void main() {
     expect(find.text('Girona'), findsOneWidget);
 
     // Confirmem -> tornem a la primera pantalla amb el valor retornat.
-    await tester.tap(find.byKey(const Key('botonConfirmar')));
+    await tester.tap(find.byKey(const Key('botoConfirmar')));
     await tester.pumpAndSettle();
 
     expect(find.text('Formulari de registre'), findsOneWidget);
@@ -95,12 +95,12 @@ void main() {
   });
 
   testWidgets('El botó Cancel·lar retorna CANCEL·LAT', (tester) async {
-    await tester.pumpWidget(const MyApp());
-    await rellenarFormulario(tester);
+    await tester.pumpWidget(const AppPrincipal());
+    await omplirFormulari(tester);
 
-    await tester.tap(find.byKey(const Key('botonEnviar')));
+    await tester.tap(find.byKey(const Key('botoEnviar')));
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const Key('botonCancelar')));
+    await tester.tap(find.byKey(const Key('botoCancellar')));
     await tester.pumpAndSettle();
 
     expect(find.text('CANCEL·LAT'), findsOneWidget);

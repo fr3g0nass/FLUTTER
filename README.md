@@ -6,11 +6,11 @@ Pràctica de Programació de Dispositius Mòbils (curs 2026-2027).
 
 ## Què fa
 
-- **Pantalla 1 (`lib/screens/pantalla_formulario.dart`):** formulari amb Nom,
+- **Pantalla 1 (`lib/pantalles/pantalla_formulari.dart`):** formulari amb Nom,
   Correu electrònic, un `Checkbox` de termes i condicions i un `DropdownButton`
   per triar la ciutat. En prémer *Enviar* valida les dades i navega a la
   pantalla 2.
-- **Pantalla 2 (`lib/screens/pantalla_resumen.dart`):** mostra les dades
+- **Pantalla 2 (`lib/pantalles/pantalla_resum.dart`):** mostra les dades
   rebudes i retorna un valor a la pantalla 1 amb `Navigator.pop`
   (*Confirmar* → `OK-CIUTAT: nom confirmat`, *Cancel·lar* → `CANCEL·LAT`).
 

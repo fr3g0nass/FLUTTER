@@ -12,21 +12,21 @@
 import 'package:flutter/material.dart';
 
 /// StatelessWidget: només mostra les dades rebudes, no canvia res.
-class PantallaResumen extends StatelessWidget {
-  const PantallaResumen({
+class PantallaResum extends StatelessWidget {
+  const PantallaResum({
     super.key,
-    required this.nombre,
-    required this.email,
-    required this.ciudad,
+    required this.nom,
+    required this.correu,
+    required this.ciutat,
   });
 
   // Dades que arriben des de la primera pantalla. 'final' perquè no canvien.
-  final String nombre;
-  final String email;
-  final String ciudad;
+  final String nom;
+  final String correu;
+  final String ciutat;
 
   /// Tanca aquesta pantalla i retorna [valor] a qui va fer Navigator.push.
-  void _volver(BuildContext context, String valor) {
+  void _tornar(BuildContext context, String valor) {
     Navigator.pop(context, valor);
   }
 
@@ -49,17 +49,17 @@ class PantallaResumen extends StatelessWidget {
                   ListTile(
                     leading: const Icon(Icons.person),
                     title: const Text('Nom'),
-                    subtitle: Text(nombre),
+                    subtitle: Text(nom),
                   ),
                   ListTile(
                     leading: const Icon(Icons.email),
                     title: const Text('Correu electronic'),
-                    subtitle: Text(email),
+                    subtitle: Text(correu),
                   ),
                   ListTile(
                     leading: const Icon(Icons.location_city),
                     title: const Text('Ciutat'),
-                    subtitle: Text(ciudad),
+                    subtitle: Text(ciutat),
                   ),
                 ],
               ),
@@ -68,10 +68,10 @@ class PantallaResumen extends StatelessWidget {
 
             // Botó CONFIRMAR: retorna un text amb un codi "OK-...".
             FilledButton.icon(
-              key: const Key('botonConfirmar'),
-              onPressed: () => _volver(
+              key: const Key('botoConfirmar'),
+              onPressed: () => _tornar(
                 context,
-                'OK-${ciudad.toUpperCase()}: $nombre confirmat',
+                'OK-${ciutat.toUpperCase()}: $nom confirmat',
               ),
               icon: const Icon(Icons.check),
               label: const Text('Confirmar'),
@@ -80,8 +80,8 @@ class PantallaResumen extends StatelessWidget {
 
             // Botó CANCEL·LAR: retorna un codi diferent.
             OutlinedButton.icon(
-              key: const Key('botonCancelar'),
-              onPressed: () => _volver(context, 'CANCEL·LAT'),
+              key: const Key('botoCancellar'),
+              onPressed: () => _tornar(context, 'CANCEL·LAT'),
               icon: const Icon(Icons.close),
               label: const Text('Cancel·lar'),
             ),

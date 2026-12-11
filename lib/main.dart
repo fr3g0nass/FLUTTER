@@ -7,16 +7,16 @@
 // Només crea el MaterialApp i indica quina és la primera pantalla (el formulari).
 import 'package:flutter/material.dart';
 
-import 'screens/pantalla_formulario.dart';
+import 'pantalles/pantalla_formulari.dart';
 
 void main() {
   // runApp "infla" el widget arrel i el dibuixa a la pantalla.
-  runApp(const MyApp());
+  runApp(const AppPrincipal());
 }
 
 /// Widget arrel. És StatelessWidget perquè no guarda cap estat propi.
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+class AppPrincipal extends StatelessWidget {
+  const AppPrincipal({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -28,7 +28,7 @@ class MyApp extends StatelessWidget {
         useMaterial3: true,
       ),
       // 'home' és la primera ruta de la pila del Navigator.
-      home: const PantallaFormulario(),
+      home: const PantallaFormulari(),
     );
   }
 }

@@ -12,28 +12,28 @@
 //  - Recepció del valor que retorna la segona pantalla quan es tanca.
 import 'package:flutter/material.dart';
 
-import 'pantalla_resumen.dart';
+import 'pantalla_resum.dart';
 
 /// StatefulWidget perquè les dades del formulari (checkbox, ciutat,
 /// resultat retornat...) canvien i la pantalla s'ha de tornar a dibuixar.
-class PantallaFormulario extends StatefulWidget {
-  const PantallaFormulario({super.key});
+class PantallaFormulari extends StatefulWidget {
+  const PantallaFormulari({super.key});
 
   @override
-  State<PantallaFormulario> createState() => _PantallaFormularioState();
+  State<PantallaFormulari> createState() => _PantallaFormulariState();
 }
 
-class _PantallaFormularioState extends State<PantallaFormulario> {
+class _PantallaFormulariState extends State<PantallaFormulari> {
   // Clau global que identifica el Form. Permet cridar validate()
   // per executar tots els 'validator' dels camps alhora.
-  final _formKey = GlobalKey<FormState>();
+  final _clauFormulari = GlobalKey<FormState>();
 
   // Controladors: guarden el text de cada camp i ens permeten llegir-lo.
-  final _nombreController = TextEditingController();
-  final _emailController = TextEditingController();
+  final _controladorNom = TextEditingController();
+  final _controladorCorreu = TextEditingController();
 
   // Llista predefinida d'opcions per al DropdownButton.
-  static const List<String> ciudades = [
+  static const List<String> ciutats = [
     'Barcelona',
     'Girona',
     'Lleida',
@@ -42,31 +42,31 @@ class _PantallaFormularioState extends State<PantallaFormulario> {
   ];
 
   // Estat del Checkbox (comença desmarcat).
-  bool _aceptaTerminos = false;
+  bool _acceptaTermes = false;
 
   // Ciutat seleccionada. És nullable (String?) perquè al principi no n'hi ha
   // cap de triada i el Dropdown mostra el text 'hint'.
-  String? _ciudadSeleccionada;
+  String? _ciutatSeleccionada;
 
   // Missatges d'error propis per al Checkbox i el Dropdown, que no són
   // camps de formulari "FormField" i per tant no tenen 'validator'.
-  String? _errorTerminos;
-  String? _errorCiudad;
+  String? _errorTermes;
+  String? _errorCiutat;
 
   // Valor retornat per la segona pantalla (null si encara no n'ha tornat cap).
-  String? _resultado;
+  String? _resultat;
 
   @override
   void dispose() {
     // Alliberem els controladors quan la pantalla es destrueix
     // per no deixar memòria ocupada.
-    _nombreController.dispose();
-    _emailController.dispose();
+    _controladorNom.dispose();
+    _controladorCorreu.dispose();
     super.dispose();
   }
 
   /// Valida el nom: no pot estar buit.
-  String? _validarNombre(String? valor) {
+  String? _validarNom(String? valor) {
     if (valor == null || valor.trim().isEmpty) {
       return 'Introdueix el teu nom';
     }
@@ -74,12 +74,12 @@ class _PantallaFormularioState extends State<PantallaFormulario> {
   }
 
   /// Valida el correu amb una expressió regular senzilla: text@text.text
-  String? _validarEmail(String? valor) {
+  String? _validarCorreu(String? valor) {
     if (valor == null || valor.trim().isEmpty) {
       return 'Introdueix el teu correu electronic';
     }
-    final regex = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$');
-    if (!regex.hasMatch(valor.trim())) {
+    final expressio = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$');
+    if (!expressio.hasMatch(valor.trim())) {
       return 'El correu no es valid';
     }
     return null;
@@ -89,29 +89,31 @@ class _PantallaFormularioState extends State<PantallaFormulario> {
   /// És 'async' perquè espera (await) que la segona pantalla es tanqui.
   Future<void> _enviar() async {
     // 1) Validem els camps de text del Form.
-    final textosOk = _formKey.currentState!.validate();
+    final textosCorrectes = _clauFormulari.currentState!.validate();
 
     // 2) Validem a mà el Checkbox i el Dropdown i guardem els errors.
     setState(() {
-      _errorTerminos = _aceptaTerminos
+      _errorTermes = _acceptaTermes
           ? null
           : 'Has d\'acceptar els termes i condicions';
-      _errorCiudad = _ciudadSeleccionada == null ? 'Tria una ciutat' : null;
+      _errorCiutat = _ciutatSeleccionada == null ? 'Tria una ciutat' : null;
     });
 
     // Si alguna cosa falla, no naveguem.
-    if (!textosOk || _errorTerminos != null || _errorCiudad != null) return;
+    if (!textosCorrectes || _errorTermes != null || _errorCiutat != null) {
+      return;
+    }
 
     // 3) Naveguem a la segona pantalla i li passem les dades pel
     //    constructor. Navigator.push retorna un Future que es completa
     //    quan la segona pantalla fa Navigator.pop(context, valor).
-    final String? valorDevuelto = await Navigator.push<String>(
+    final String? valorRetornat = await Navigator.push<String>(
       context,
       MaterialPageRoute(
-        builder: (context) => PantallaResumen(
-          nombre: _nombreController.text.trim(),
-          email: _emailController.text.trim(),
-          ciudad: _ciudadSeleccionada!,
+        builder: (context) => PantallaResum(
+          nom: _controladorNom.text.trim(),
+          correu: _controladorCorreu.text.trim(),
+          ciutat: _ciutatSeleccionada!,
         ),
       ),
     );
@@ -123,7 +125,7 @@ class _PantallaFormularioState extends State<PantallaFormulario> {
     // 4) Guardem el valor retornat. Si l'usuari torna amb la fletxa
     //    enrere del sistema, pop() no envia res i arriba null.
     setState(() {
-      _resultado = valorDevuelto ?? 'Sense resposta (has tornat enrere)';
+      _resultat = valorRetornat ?? 'Sense resposta (has tornat enrere)';
     });
   }
 
@@ -139,35 +141,35 @@ class _PantallaFormularioState extends State<PantallaFormulario> {
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Form(
-          key: _formKey,
+          key: _clauFormulari,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               // ---------- Camp NOM ----------
               TextFormField(
-                key: const Key('campoNombre'),
-                controller: _nombreController,
+                key: const Key('campNom'),
+                controller: _controladorNom,
                 decoration: const InputDecoration(
                   labelText: 'Nom',
                   prefixIcon: Icon(Icons.person),
                   border: OutlineInputBorder(),
                 ),
                 textInputAction: TextInputAction.next,
-                validator: _validarNombre,
+                validator: _validarNom,
               ),
               const SizedBox(height: 16),
 
               // ---------- Camp CORREU ----------
               TextFormField(
-                key: const Key('campoEmail'),
-                controller: _emailController,
+                key: const Key('campCorreu'),
+                controller: _controladorCorreu,
                 decoration: const InputDecoration(
                   labelText: 'Correu electronic',
                   prefixIcon: Icon(Icons.email),
                   border: OutlineInputBorder(),
                 ),
                 keyboardType: TextInputType.emailAddress, // teclat amb @
-                validator: _validarEmail,
+                validator: _validarCorreu,
               ),
               const SizedBox(height: 16),
 
@@ -179,22 +181,22 @@ class _PantallaFormularioState extends State<PantallaFormulario> {
                   labelText: 'Ciutat',
                   prefixIcon: const Icon(Icons.location_city),
                   border: const OutlineInputBorder(),
-                  errorText: _errorCiudad,
+                  errorText: _errorCiutat,
                 ),
                 child: DropdownButtonHideUnderline(
                   child: DropdownButton<String>(
-                    key: const Key('dropdownCiudad'),
-                    value: _ciudadSeleccionada, // opció que es mostra
+                    key: const Key('desplegableCiutat'),
+                    value: _ciutatSeleccionada, // opció que es mostra
                     hint: const Text('Selecciona una ciutat'),
                     isExpanded: true,
                     isDense: true,
                     // Convertim cada String de la llista en un element
                     // del menú desplegable.
-                    items: ciudades
+                    items: ciutats
                         .map(
-                          (c) => DropdownMenuItem<String>(
-                            value: c,
-                            child: Text(c),
+                          (ciutat) => DropdownMenuItem<String>(
+                            value: ciutat,
+                            child: Text(ciutat),
                           ),
                         )
                         .toList(),
@@ -202,8 +204,8 @@ class _PantallaFormularioState extends State<PantallaFormulario> {
                     // i redibuixem amb setState.
                     onChanged: (valor) {
                       setState(() {
-                        _ciudadSeleccionada = valor;
-                        _errorCiudad = null;
+                        _ciutatSeleccionada = valor;
+                        _errorCiutat = null;
                       });
                     },
                   ),
@@ -215,13 +217,13 @@ class _PantallaFormularioState extends State<PantallaFormulario> {
               Row(
                 children: [
                   Checkbox(
-                    key: const Key('checkboxTerminos'),
-                    value: _aceptaTerminos,
+                    key: const Key('checkboxTermes'),
+                    value: _acceptaTermes,
                     // onChanged rep el nou valor (bool?).
                     onChanged: (valor) {
                       setState(() {
-                        _aceptaTerminos = valor ?? false;
-                        if (_aceptaTerminos) _errorTerminos = null;
+                        _acceptaTermes = valor ?? false;
+                        if (_acceptaTermes) _errorTermes = null;
                       });
                     },
                   ),
@@ -231,11 +233,11 @@ class _PantallaFormularioState extends State<PantallaFormulario> {
                 ],
               ),
               // Missatge d'error del checkbox (només si n'hi ha).
-              if (_errorTerminos != null)
+              if (_errorTermes != null)
                 Padding(
                   padding: const EdgeInsets.only(left: 12),
                   child: Text(
-                    _errorTerminos!,
+                    _errorTermes!,
                     style: TextStyle(
                       color: Theme.of(context).colorScheme.error,
                       fontSize: 12,
@@ -246,7 +248,7 @@ class _PantallaFormularioState extends State<PantallaFormulario> {
 
               // ---------- BOTÓ ENVIAR ----------
               FilledButton.icon(
-                key: const Key('botonEnviar'),
+                key: const Key('botoEnviar'),
                 onPressed: _enviar,
                 icon: const Icon(Icons.send),
                 label: const Text('Enviar'),
@@ -254,15 +256,12 @@ class _PantallaFormularioState extends State<PantallaFormulario> {
               const SizedBox(height: 24),
 
               // ---------- RESULTAT RETORNAT PER LA PANTALLA 2 ----------
-              if (_resultado != null)
+              if (_resultat != null)
                 Card(
                   child: ListTile(
                     leading: const Icon(Icons.reply),
                     title: const Text('Resposta de la segona pantalla'),
-                    subtitle: Text(
-                      _resultado!,
-                      key: const Key('textoResultado'),
-                    ),
+                    subtitle: Text(_resultat!, key: const Key('textResultat')),
                   ),
                 ),
             ],
